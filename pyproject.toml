@@ -50,15 +50,15 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-a2a = ["a2a-sdk==0.3.26", "httpx>=0.28.1"]
+a2a = ["a2a-sdk==0.3.26", "httpx>=0.29.0"]
 mcp = ["mcp>=1.27.0,<2.0.0"]
-transports = ["mcp>=1.27.0,<2.0.0", "a2a-sdk>=0.3.0,<1.0.0", "acp-sdk>=1.0.0", "httpx>=0.28.1"]
+transports = ["mcp>=1.27.0,<2.0.0", "a2a-sdk>=0.3.0,<1.0.0", "acp-sdk>=1.0.0", "httpx>=0.29.0"]
 test = [
     "pytest>=7.4.0",
     "pytest-asyncio>=0.23.0",
     "pytest-timeout>=2.4.0",
     "pytest-cov>=7.1.0",
-    "httpx>=0.28.1",
+    "httpx>=0.29.0",
     "mcp>=1.27.0,<2.0.0",  # 2.0 removed mcp.server.fastmcp; migration tracked separately
     "a2a-sdk>=0.3.0,<1.0.0",
     "acp-sdk>=1.0.0",
