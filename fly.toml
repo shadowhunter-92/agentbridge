@@ -1,0 +1,20 @@
+# fly.toml app configuration file generated for subtrax-agentbridge on 2026-12-10T10:48:13Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'subtrax-agentbridge'
+primary_region = 'sin'
+
+[http_service]
+  auto_start_machines = true
+  auto_stop_machines = 'stop'
+  force_https = true
+  internal_port = 8000
+  min_machines_running = 1
+  processes = ['app']
+
+[[vm]]
+  cpu_kind = 'shared'
+  cpus = 1
+  memory = '1gb'
