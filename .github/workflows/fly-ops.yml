@@ -1,0 +1,42 @@
+name: Fly ops
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: Task to run
+        required: true
+        type: choice
+        options:
+          - create-volume
+          - register-identity
+          - smoke-test
+
+jobs:
+  fly-ops:
+    runs-on: ubuntu-latest
+    env:
+      FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - name: Create volume
+        if: inputs.task == 'create-volume'
+        run: |
+          if flyctl volumes list -a subtrax-agentbridge | grep -q agentbridge_data; then
+            echo "volume agentbridge_data already exists"
+          else
+            flyctl volumes create agentbridge_data -a subtrax-agentbridge -r sin -s 1 -y
+          fi
+          flyctl volumes list -a subtrax-agentbridge
+      - name: Wake machine
+        if: inputs.task != 'create-volume'
+        run: |
+          curl -s -o /dev/null -w "health wake status: %{http_code}\n" https://subtrax-agentbridge.fly.dev/health || true
+          sleep 5
+      - name: Register Subtrax control-plane identity
+        if: inputs.task == 'register-identity'
+        run: flyctl ssh console -a subtrax-agentbridge -C "python scripts/fly_ops.py register"
+      - name: Smoke-test admission
+        if: inputs.task == 'smoke-test'
+        run: flyctl ssh console -a subtrax-agentbridge -C "python scripts/fly_ops.py smoke"
